@@ -21,7 +21,7 @@ This project upgrades my Lab 2 portfolio page into a modern, responsive website 
 ## Project Files
 - `index.html` — Semantic HTML5 structure for all portfolio sections
 - `style.css` — External stylesheet with Flexbox, Grid, animations, and media queries
-- `images/profile.jpg` — Profile photo used in the hero section
+- `profile.jpg` — Profile photo used in the hero section
 - `README.md` — Project overview and responsive testing guide
 
 ---
@@ -46,3 +46,15 @@ This project upgrades my Lab 2 portfolio page into a modern, responsive website 
   - Hero switches to a single column with text centered above the profile image.
   - All Grid cards (`Highlights`, `Skills`, `Projects`) stack into 1 column (`1fr`).
   - Footer items stack cleanly in the center.
+
+---
+
+## How to Open & View
+
+### Local Preview
+1. Keep `index.html`, `style.css`, and `profile.jpg` in the same directory.
+2. Double-click `index.html` to open it in Chrome, Edge, or Firefox (or use **Live Server** in VS Code).
+
+### GitHub & GitHub Pages
+- **Repository:** [kartiksingh0003/kartik.verse](https://github.com/kartiksingh0003/kartik.verse)
+- **Live Site Link:** `https://kartiksingh0003.github.io/kartik.verse/`
