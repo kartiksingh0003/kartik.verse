@@ -1,0 +1,770 @@
+/* =========================================
+   Lab 3 - Responsive Student Portfolio
+   Author: Kartik Singh (BCA 1st Year)
+   Theme: Midnight Obsidian, Champagne Gold & Royal Indigo
+   ========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%; /* 1rem = 16px */
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  background-color: #fafaf9;
+  color: #1c1917;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* =========================================
+   CSS-Only Separate Page Navigation (:target)
+   ========================================= */
+.page {
+  display: none;
+}
+
+#home {
+  display: block;
+}
+
+.page:target {
+  display: block;
+  animation: fadeSlideUp 0.35s ease;
+}
+
+/* Hide Home when another page view is selected */
+body:has(.page:not(#home):target) #home {
+  display: none;
+}
+
+/* Highlight active nav link in gold */
+body:not(:has(.page:not(#home):target)) .nav-links a[href="#home"],
+body:has(#about:target) .nav-links a[href="#about"],
+body:has(#skills:target) .nav-links a[href="#skills"],
+body:has(#projects:target) .nav-links a[href="#projects"],
+body:has(#milestones:target) .nav-links a[href="#milestones"],
+body:has(#contact:target) .nav-links a[href="#contact"] {
+  color: #fbbf24;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: 88%;
+  max-width: 70rem;
+  margin: 0 auto;
+}
+
+/* =========================================
+   Header & Navbar (Flexbox)
+   ========================================= */
+.navbar {
+  background-color: #0b0f19;
+  color: #f8fafc;
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #1f2937;
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: 0.4px;
+}
+
+.logo span {
+  color: #fbbf24;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.45rem;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  transition: color 0.25s ease;
+}
+
+.nav-links a:hover {
+  color: #fbbf24;
+}
+
+/* =========================================
+   Hero Section (Flexbox + Color Animation)
+   ========================================= */
+.hero {
+  background-color: #0b0f19;
+  background-image:
+    radial-gradient(circle at 82% 28%, rgba(99, 102, 241, 0.2), transparent 50%),
+    radial-gradient(circle at 18% 80%, rgba(245, 158, 11, 0.12), transparent 45%);
+  color: #f8fafc;
+  min-height: 74vh;
+  padding: 4.5rem 0;
+  display: flex;
+  align-items: center;
+}
+
+.hero-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3rem;
+}
+
+.hero-content {
+  flex: 1.2;
+  animation: fadeSlideUp 0.7s ease forwards;
+}
+
+.hello {
+  color: #fbbf24;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  margin-bottom: 0.65rem;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.1rem, 4.5vw, 3.35rem);
+  line-height: 1.18;
+  margin-bottom: 1rem;
+}
+
+/* Color-changing text animation required for Lab 3 */
+.role-animate {
+  display: inline-block;
+  animation: roleColorChange 5s infinite ease-in-out;
+}
+
+.hero-desc {
+  color: #cbd5e1;
+  font-size: 1rem;
+  max-width: 34rem;
+  margin-bottom: 1.9rem;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  background-color: #f59e0b;
+  color: #0b0f19;
+  font-size: 0.94rem;
+  font-weight: 600;
+  padding: 0.75rem 1.45rem;
+  border-radius: 0.5rem;
+  border: 1px solid #f59e0b;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.25s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #fbbf24;
+  border-color: #fbbf24;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.28);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: #f8fafc;
+  border: 1px solid #475569;
+}
+
+.btn-outline:hover {
+  background-color: #1e293b;
+  border-color: #fbbf24;
+  color: #fbbf24;
+  box-shadow: none;
+}
+
+.btn-small {
+  padding: 0.55rem 1.15rem;
+  font-size: 0.88rem;
+  margin-top: 0.4rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* Hero Profile Photo on Right */
+.hero-profile {
+  flex: 0.85;
+  display: flex;
+  justify-content: flex-end;
+  animation: fadeSlideUp 0.85s ease forwards;
+}
+
+.profile-circle {
+  position: relative;
+  width: 16.5rem;
+  height: 16.5rem;
+  background: linear-gradient(135deg, #fbbf24, #6366f1);
+  border-radius: 50%;
+  padding: 0.28rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 14px 36px rgba(245, 158, 11, 0.22),
+    0 0 48px rgba(99, 102, 241, 0.2);
+}
+
+.profile-circle img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%; /* Keeps face and hair well-centered */
+  background-color: #0b0f19;
+}
+
+.badge {
+  position: absolute;
+  bottom: 0.45rem;
+  right: -0.75rem;
+  background-color: #4f46e5;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.42rem 0.9rem;
+  border-radius: 0.5rem;
+  border: 1px solid #fbbf24;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================
+   Common Sections & Cards (CSS Grid)
+   ========================================= */
+.section {
+  padding: 4.2rem 0;
+  scroll-margin-top: 4.5rem;
+}
+
+.page > .section:only-child {
+  min-height: calc(100vh - 10rem);
+}
+
+.page-next {
+  margin-top: 2.5rem;
+}
+
+.section-alt {
+  background-color: #ffffff;
+}
+
+.section-title {
+  font-size: 2rem;
+  color: #0b0f19;
+  margin-bottom: 0.4rem;
+}
+
+.section-intro {
+  color: #57534e;
+  font-size: 0.98rem;
+  margin-bottom: 2.2rem;
+}
+
+.cards-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.three-cols {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.two-cols {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.card {
+  background-color: #ffffff;
+  padding: 1.7rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e7e5e4;
+  box-shadow: 0 4px 16px rgba(11, 15, 25, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.section-alt .card {
+  background-color: #fafaf9;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #f59e0b;
+  box-shadow: 0 12px 28px rgba(11, 15, 25, 0.1);
+}
+
+.card-icon {
+  font-size: 2.1rem;
+  margin-bottom: 0.75rem;
+}
+
+.card h3 {
+  font-size: 1.15rem;
+  color: #0b0f19;
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: #57534e;
+  margin-bottom: 1rem;
+}
+
+/* =========================================
+   About Section (2-Column Flexbox)
+   ========================================= */
+.about-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2.5rem;
+}
+
+.about-text {
+  flex: 1.8;
+}
+
+.about-text h3 {
+  font-size: 1.25rem;
+  color: #0b0f19;
+  margin-bottom: 0.6rem;
+}
+
+.about-text p {
+  color: #44403c;
+  font-size: 0.96rem;
+  margin-bottom: 1.1rem;
+}
+
+.hobby-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  color: #44403c;
+  font-size: 0.94rem;
+}
+
+.quick-facts {
+  flex: 1;
+  background-color: #0b0f19;
+  color: #f8fafc;
+  padding: 1.7rem;
+  border-radius: 0.75rem;
+  border: 1px solid #312e81;
+  box-shadow: 0 10px 26px rgba(11, 15, 25, 0.14);
+}
+
+.quick-facts h3 {
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+  color: #fbbf24;
+}
+
+.facts-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  font-size: 0.92rem;
+  color: #e2e8f0;
+}
+
+.facts-list span {
+  font-weight: 600;
+  color: #a5b4fc;
+}
+
+/* =========================================
+   Skills Progress Bars
+   ========================================= */
+.skill-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #292524;
+  margin-bottom: 0.4rem;
+}
+
+.progress {
+  width: 100%;
+  height: 0.55rem;
+  background-color: #e7e5e4;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #4f46e5, #f59e0b);
+  border-radius: 999px;
+}
+
+/* =========================================
+   Projects Badges & Tech Pills
+   ========================================= */
+.project-number {
+  display: inline-block;
+  background-color: #fef3c7;
+  color: #92400e;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.24rem 0.7rem;
+  border-radius: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  background-color: #eef2ff;
+  color: #3730a3;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.25rem 0.72rem;
+  border-radius: 999px;
+}
+
+/* =========================================
+   Learning Milestones Timeline
+   ========================================= */
+.timeline {
+  max-width: 44rem;
+  margin: 0 auto;
+  border-left: 3px solid #6366f1;
+  padding-left: 1.65rem;
+}
+
+.timeline-item {
+  position: relative;
+  background-color: #ffffff;
+  padding: 1.35rem 1.5rem;
+  border-radius: 0.65rem;
+  border: 1px solid #e7e5e4;
+  margin-bottom: 1.4rem;
+  box-shadow: 0 4px 14px rgba(11, 15, 25, 0.05);
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -2.22rem;
+  top: 1.5rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  background-color: #f59e0b;
+  border: 3px solid #fafaf9;
+  border-radius: 50%;
+}
+
+.timeline-item h3 {
+  font-size: 1.05rem;
+  color: #0b0f19;
+  margin-bottom: 0.35rem;
+}
+
+.timeline-item p {
+  font-size: 0.9rem;
+  color: #57534e;
+  margin-bottom: 0.4rem;
+}
+
+.timeline-item small {
+  color: #4f46e5;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+/* =========================================
+   Contact Section (Flexbox)
+   ========================================= */
+.contact-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2.5rem;
+}
+
+.contact-info {
+  flex: 1;
+}
+
+.contact-info h3 {
+  font-size: 1.3rem;
+  color: #0b0f19;
+  margin-bottom: 0.9rem;
+}
+
+.contact-info p {
+  font-size: 0.95rem;
+  color: #44403c;
+  margin-bottom: 0.65rem;
+}
+
+.contact-info a {
+  color: #4f46e5;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.contact-note {
+  margin-top: 1rem;
+  color: #78716c;
+  font-size: 0.88rem;
+}
+
+.contact-form {
+  flex: 1.5;
+  background-color: #fafaf9;
+  padding: 1.85rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e7e5e4;
+  box-shadow: 0 4px 16px rgba(11, 15, 25, 0.05);
+}
+
+.contact-form h3 {
+  font-size: 1.25rem;
+  color: #0b0f19;
+  margin-bottom: 1.1rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #292524;
+  margin-bottom: 0.35rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #d6d3d1;
+  border-radius: 0.5rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  background-color: #ffffff;
+  transition: border-color 0.25s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #4f46e5;
+}
+
+/* =========================================
+   Footer (Flexbox)
+   ========================================= */
+.footer {
+  background-color: #0b0f19;
+  color: #cbd5e1;
+  padding: 1.8rem 0;
+  border-top: 1px solid #1f2937;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-brand p {
+  font-size: 0.84rem;
+  color: #94a3b8;
+  margin-top: 0.2rem;
+}
+
+.footer-copy {
+  font-size: 0.85rem;
+}
+
+.back-to-top {
+  color: #fbbf24;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid #334155;
+  border-radius: 0.4rem;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.back-to-top:hover {
+  background-color: #f59e0b;
+  color: #0b0f19;
+  border-color: #f59e0b;
+}
+
+/* =========================================
+   Animations
+   ========================================= */
+@keyframes roleColorChange {
+  0% {
+    color: #fbbf24;
+  }
+  33% {
+    color: #a78bfa;
+  }
+  66% {
+    color: #38bdf8;
+  }
+  100% {
+    color: #fbbf24;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   Responsive Media Queries
+   ========================================= */
+
+/* Tablet View (900px and below) */
+@media (max-width: 900px) {
+  .three-cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-layout,
+  .contact-layout {
+    flex-direction: column;
+  }
+
+  .quick-facts,
+  .contact-form {
+    width: 100%;
+  }
+
+  .profile-circle {
+    width: 13.5rem;
+    height: 13.5rem;
+  }
+}
+
+/* Mobile View (680px and below) */
+@media (max-width: 680px) {
+  .nav-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    gap: 1rem;
+  }
+
+  /* Hero reflow: text stays above the profile image */
+  .hero {
+    padding: 3.2rem 0;
+    min-height: auto;
+  }
+
+  .hero-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 2.2rem;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-profile {
+    justify-content: center;
+  }
+
+  .profile-circle {
+    width: 12rem;
+    height: 12rem;
+  }
+
+  .badge {
+    right: -0.3rem;
+    font-size: 0.72rem;
+  }
+
+  .section {
+    padding: 3rem 0;
+  }
+
+  .section-title {
+    font-size: 1.65rem;
+  }
+
+  /* Stack all grids into 1 column */
+  .three-cols,
+  .two-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
